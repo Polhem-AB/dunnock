@@ -1,15 +1,22 @@
 # Benchmarks
 
-This folder describes how dunnock is compared with other open-source nesting programs. The harness runs locally in
-Docker: one image holds every program, and one shared checker measures every layout, so no program is scored on
-its own report.
+This folder holds the harness that compares dunnock with six other open-source nesting programs, and the rows
+behind the published figures. The harness runs locally in Docker: one image holds every program, and one shared
+checker measures every layout, so no program is scored on its own report.
 
-<!-- TODO(harness): the Dockerfile, the runner and the checker, ported from the internal harness. -->
+- `Dockerfile`: the image. It builds dunnock from this checkout and fetches every other program at a pinned
+  version. No other program's code is kept in this repository.
+- `harness.py`: runs the programs and checks every layout.
+- `score.py`: scores dunnock's rows against the other programs' rows.
+- `esicup.py`: converts the held-out instances to the JSON of Sparrow's instances.
+- `instances.sha256`: the sha256 of every instance file.
+- `drivers/`: the drivers that feed Deepnest and libnest2d.
+- `results/2.0.0/`: the rows of the 2.0.0 results and the scores written from them.
 
 ## Instances
 
-No instance file is kept in this repository. The harness downloads them when the image is built, from pinned
-commits, and checks each commit id.
+No instance file is kept in this repository. The image downloads them when it is built, from pinned commits, and
+checks every file against `instances.sha256`.
 
 **Public instances (23).** The 13 ESICUP strip-packing instances (albano, blaz1, dagli, fu, jakobs1, jakobs2, mao,
 marques, shapes0, shapes1, shirts, swim, trousers) and the 10 Gardeyn instances of industrial jobs (gardeyn0 to
@@ -25,12 +32,13 @@ they show whether a result on the public instances carries over.
 - Source: https://github.com/ESICUP/datasets, commit `154a8f006a8e72f65d734f2d1e36777f678f31f8`, licence CC0-1.0:
   `2d_irregular/dighe/dighe1.xml`, `2d_irregular/dighe/dighe2.xml`, `2d_irregular/han/han.xml` and
   `2d_irregular/poly/poly1a.xml` to `poly5b.xml`.
-- The harness converts the ESICUP XML to the same JSON as Sparrow's instances: each piece's polygon moved to the
+- `esicup.py` converts the ESICUP XML to the same JSON as Sparrow's instances: each piece's polygon moved to the
   origin and made counter-clockwise, its demand and its allowed rotations; the strip height is the board's short
   side.
 
-**Bench cases.** The cases of `bench/nest_bench.py` (parts in holes, irregular parts, a large mixed job, many
-part types), on 2500 × 1250 mm sheets.
+**Calibration job.** The mixed job of `bench/nest_bench.py` at 1/8 scale (36 part types, 1,584 parts) on
+2500 × 1250 mm sheets: dunnock's first layout without the search. It runs before and after every group of runs,
+so that seconds from different machines can be compared (see Times).
 
 ## Method
 
@@ -38,7 +46,8 @@ part types), on 2500 × 1250 mm sheets.
   distances of a 2500 × 1250 mm sheet. Each keeps its own rotations (0° only, 0 and 180°, or quarter turns) for
   every program. The spacing between parts is 5 mm.
 - A layout counts only when the checker accepts it: every part inside the sheet by the edge distance, every pair
-  of parts at least the spacing apart (with a 4 µm allowance for round joins), every part placed.
+  of parts at least the spacing apart, every part placed. The checker allows 0.01 mm, which covers dunnock's
+  4 µm allowance for round joins and the other programs' rounding.
 - The measure is the length of material used: for strip packers the strip length, for sheet nesters the full
   sheets plus the used length of the last one.
 - Each program runs with time limits of 10, 60 and 600 s, on one core, with five seeds where it takes a seed.
@@ -59,17 +68,69 @@ part types), on 2500 × 1250 mm sheets.
 The other programs are built without `-march=native` or `target-cpu=native`, as dunnock is, so every program runs
 the same instruction set.
 
+## Running the harness
+
+Build the image from the repository root. The first build takes about half an hour (Rust, Electron and Chromium);
+after a change to dunnock only its own layers are built again.
+
+```sh
+docker build -f benchmarks/Dockerfile -t dunnock-benchmarks .
+```
+
+A quick check: every program on one instance at the 10 s level with seed 0, a few minutes.
+
+```sh
+docker run --rm -v "$PWD/runs:/runs" dunnock-benchmarks \
+    python benchmarks/harness.py run /runs/smoke.jsonl --cases jakobs1 --levels 10 --seeds 0
+```
+
+In Git Bash on Windows, set `MSYS_NO_PATHCONV=1` first, so that `/runs` reaches Docker unchanged.
+
+The full benchmark is every program on the 35 instances at the three levels, with seeds 0 to 4 for dunnock and 1
+to 5 for the others. The 2.0.0 rows add up to about 250 core-hours, most of it in the 600 s level.
+
+```sh
+docker run --rm --cpus 4 -v "$PWD/runs:/runs" dunnock-benchmarks \
+    python benchmarks/harness.py run /runs/all.jsonl --jobs 4
+```
+
+- `--tools`, `--cases` (names, `public` or `held-out`), `--levels` (10, 60, 600) and `--seeds` choose a part of
+  it. `--jobs N` runs N groups at once; give the container N cores, so that each group has one.
+- A group is a set of runs that share a machine one after the other, as the 2.0.0 runs did: dunnock alone per
+  instance, preset and seed; ironnest and Sparrow per instance, level and seed, with PackingSolver in the first
+  seed's group; Deepnest and SVGnest alone; libnest2d's four settings together. The calibration job runs before
+  and after each group, with the group's preset and seed for dunnock's groups.
+- Every run and every calibration job is its own process. A run that takes longer than 1800 s is stopped, and its
+  row says so.
+- Deepnest's first layout can take very long: on gardeyn9 it took 976 to 1336 s, and 10 of its 15 runs gave none
+  within 1500 s. Now and then a Deepnest run never starts its search at all. The driver stops waiting for a first
+  layout after 1500 s, and the row records the error.
+- Each run appends one JSON row to the output file. A group already in the file is skipped, so the same command
+  continues a stopped run.
+- dunnock gets the bytes that the 2.0.0 runs gave it: the harness writes the engine's input buffer itself
+  (`docs/input-format.md`), because the 2.0.0 runs gave the sheet without a stock count.
+
+Score the rows, here against the other programs' 2.0.0 rows:
+
+```sh
+python benchmarks/score.py runs benchmarks/results/2.0.0/rivals --out runs
+```
+
+`score.py` reads every `*.jsonl` file under the folders it is given and writes `score.md` and `score.json`. It
+needs only Python's standard library.
+
 ## Results
 
 These are the results of dunnock 2.0.0 on the 35 instances (23 public, 12 held-out) with the three presets and
 seeds 0 to 4. Each run had its own cloud x86_64 container with 1 physical core and 16 GB. The other programs' runs
-come from an earlier run of the same harness on the same container size. The figures are copied from the 2.0.0
-release evidence (`RESULTS.md` and `score.md`). They are not rounded again.
+come from an earlier run of the same harness on the same container size. The figures are copied from
+`results/2.0.0/score.md` and `compare_rc.md`, which `score.py` writes from the rows there. They are not rounded
+again.
 
 The library measured is the 2.0.0 engine built for Linux x86_64 with GCC 14.2.1 in the pinned manylinux_2_28
 image (sha256 `e1864c7fb3cd73a4207018708e52bf4386fe687c162fbfbede28e9c66b290629`). Its source is this
-repository's engine. The only differences are comments and the names of the C interface and of the output keys
-`format_id`, `part_id` and `part_sheets`.
+repository's engine. The only differences are comments and the names of the C interface, of the output keys
+`format_id`, `part_id` and `part_sheets`, and of the strategy `planned_start_order`.
 
 ### Wins and gaps
 
@@ -135,3 +196,27 @@ library with the presets gave the same result bytes as those experiment builds o
 overlap scale (x^0.375) is three square roots, cubed. Against the library before that change, `fast` gave the
 same bytes on 175 of 175 pairs, `balanced` on 46 of 175 and `thorough` on 27 of 175. Where the bytes differ, no
 sheet count changed, and the mean length changed by +0.028 % (`balanced`) and −0.036 % (`thorough`).
+
+## The 2.0.0 rows
+
+`results/2.0.0/` holds every row behind the figures above:
+
+- `rows/release-*.jsonl`: the shipped library, one file per preset, seed and set of instances. Each run had its
+  own container, numbered in `machine`.
+- `rows/rc-*.jsonl`: the release candidate, run in the same container as the shipped library on each instance,
+  preset and seed: the comparison of the last paragraph. `score.py` writes it to `compare_rc.md`.
+- `rivals/*.jsonl`: the six other programs' runs.
+- `equivalence.json` and `run.json`: the checks and the record of that run; `libraries.json`: the two libraries;
+  `experiment-builds-equivalence.json`: the check of the presets against the experiment builds.
+- `score.md`, `score.json` and `compare_rc.md`: written by `score.py` from the rows.
+- `manifest.json`: for each file, the sha256 of the release evidence it was copied from, its own sha256, and
+  exactly what changed: the engine's name in `tool`, local paths, cloud names and ids and internal names were
+  rewritten or dropped, and the rivals' files leave out the rows of earlier engine builds.
+
+The shipped library wrote the earlier key names, so a row's `sha` (of the result bytes) differs from a run of this
+checkout, while its layout is the same. To check that every file matches the manifest and that `score.py` writes
+the committed scores again:
+
+```sh
+python benchmarks/score.py --check benchmarks/results/2.0.0
+```

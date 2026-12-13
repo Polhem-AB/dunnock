@@ -1,0 +1,20 @@
+[
+ {
+  "name": "rc-dbbc685abc4f.so",
+  "build": "rc",
+  "source": "engine source_sha256 32910e7789236b5bd093ce00eebc503e602c37e5baa7805eefc01e6d60ff3b6b, version 2.0.0",
+  "flags": "",
+  "sha256": "dbbc685abc4f07d7d88ac31bb5c1a85f8d000d33d29cd57cd3637a1bbbe33016",
+  "build_info": "{\"version\":\"2.0.0\",\"source_sha256\":\"32910e7789236b5bd093ce00eebc503e602c37e5baa7805eefc01e6d60ff3b6b\",\"dependencies\":\"clipper2=Clipper2_2.0.1@21ebba05db8894f0c7217ad35ea518080f324946\",\"compiler\":\"gcc 14.2.1\",\"flags\":\"-O2 -ffp-contract=off -fno-fast-math -fvisibility=hidden -fvisibility-inlines-hidden\",\"presets\":\"fast,balanced,thorough\"}",
+  "abi": 6
+ },
+ {
+  "name": "release-e1864c7fb3cd.so",
+  "build": "release",
+  "source": "engine source_sha256 a53611bbe947d84cf143a7a64238ad8359bd7a116d1fc43d25fb6eb6385dd152 (gcc (GCC) 14.2.1 20250110 (Red Hat 14.2.1-11))",
+  "flags": "",
+  "sha256": "e1864c7fb3cd73a4207018708e52bf4386fe687c162fbfbede28e9c66b290629",
+  "build_info": "{\"version\":\"2.0.0\",\"source_sha256\":\"a53611bbe947d84cf143a7a64238ad8359bd7a116d1fc43d25fb6eb6385dd152\",\"dependencies\":\"clipper2=Clipper2_2.0.1@21ebba05db8894f0c7217ad35ea518080f324946\",\"compiler\":\"gcc 14.2.1\",\"flags\":\"-O2 -ffp-contract=off -fno-fast-math -fvisibility=hidden -fvisibility-inlines-hidden\",\"presets\":\"fast,balanced,thorough\"}",
+  "abi": 6
+ }
+]

@@ -1,0 +1,16 @@
+{
+ "run_name": "release-2.0.0",
+ "smoke": false,
+ "pairs_planned": 525,
+ "pairs_complete": 525,
+ "release_equal": 525,
+ "release_differs": [],
+ "missing": [],
+ "errors": [],
+ "faults": [],
+ "not_one_container": [],
+ "history_checked": 385,
+ "history_equal": 385,
+ "history_differs": [],
+ "verdict": "pass"
+}

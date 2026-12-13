@@ -1,0 +1,510 @@
+{
+ "originals": "The results folder of the internal benchmark harness, at the commit below. original is the path in that folder, original_sha256 the sha256 of the file there, sha256 the sha256 of the file here.",
+ "commit": "6c5726e08cc823d276c020e30b7fea0e59f63656",
+ "files": [
+  {
+   "file": "rows/rc-balanced-s0-heldout.jsonl",
+   "original": "release-2.0.0-portable/rc-balanced-s0-heldout.jsonl",
+   "original_sha256": "ac89872693622b555260df77a9b24c5babeb478f942aadef0d6c604b14ab8e75",
+   "sha256": "563caa7d6f44c9c914d1a24e2bc5b46bccf8ef408b706b41706fc408f1172c8f",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/rc-balanced-s0.jsonl",
+   "original": "release-2.0.0-portable/rc-balanced-s0.jsonl",
+   "original_sha256": "39ed07be70089f2ee1223186fe646377818857a5461dcaaa3e6a81b2a43bf8a4",
+   "sha256": "67d7b86515abfcf2d124682502417690acf6a57d9b925582248cc591b7ceeae6",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/rc-balanced-s1-heldout.jsonl",
+   "original": "release-2.0.0-portable/rc-balanced-s1-heldout.jsonl",
+   "original_sha256": "3144db32ae40312555131a7a3e419de3042cfb42839d62d65a099b339683d8fa",
+   "sha256": "063545a08e083723f32bc57f7b8bffaf24feb6aabc23402f92f807da6dd61989",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/rc-balanced-s1.jsonl",
+   "original": "release-2.0.0-portable/rc-balanced-s1.jsonl",
+   "original_sha256": "edfb1e6fcc4caa5c9611fa967e292642cc912f6ff15d2c6b8b537326658b1668",
+   "sha256": "3c3f040ff8a992b68f5231f09d4c04089a753b4d010d54af73603a99f9b455d1",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/rc-balanced-s2-heldout.jsonl",
+   "original": "release-2.0.0-portable/rc-balanced-s2-heldout.jsonl",
+   "original_sha256": "b8637c3e7556c76bab2d3d461fdc9473e52454e070fc9a83f7506471d28b02dd",
+   "sha256": "da596058c94e8ce22722705694d66733d55ce03256af2c18bb8a8a9c7a3999aa",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/rc-balanced-s2.jsonl",
+   "original": "release-2.0.0-portable/rc-balanced-s2.jsonl",
+   "original_sha256": "53a54aad775f085f4f525a40c5b7818fca19c58b5831c066c9db8042c2bc1f5c",
+   "sha256": "047e4a1f34a798fcb68a84129a982d1caf0c9bf7c791428108cfb5e980b694ad",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/rc-balanced-s3-heldout.jsonl",
+   "original": "release-2.0.0-portable/rc-balanced-s3-heldout.jsonl",
+   "original_sha256": "441f0eae5af04f8db37e8ec95101852e53e551080751329d1967683b7af28e8b",
+   "sha256": "096a8e75e80849652c5d327c3d7aefd77e3fb5c6655b71f65e49e0643ca457a4",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/rc-balanced-s3.jsonl",
+   "original": "release-2.0.0-portable/rc-balanced-s3.jsonl",
+   "original_sha256": "308ecfbdf8a74be4a9c9a44d52d5efa7a4c81e8b1ff0359c09bd54265031757a",
+   "sha256": "25aaead6d4e7a920d5e6f5bcee02d01100802ba8589234e2ff56448ae7b45d40",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/rc-balanced-s4-heldout.jsonl",
+   "original": "release-2.0.0-portable/rc-balanced-s4-heldout.jsonl",
+   "original_sha256": "4248f6369af2263fa9e1f1d8bbe00026e4df9c907b007e9a38c21c3b5da9720a",
+   "sha256": "38261a5d1de31bec6a8b402bf667fcf7b98d19b699f740c6b28a365a522b289e",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/rc-balanced-s4.jsonl",
+   "original": "release-2.0.0-portable/rc-balanced-s4.jsonl",
+   "original_sha256": "944b8e15d2e8c5c0c75539768f02822398d0c0b1775f831ab8df69674f9fa0ba",
+   "sha256": "fc389a0aa8159296dc620ec45783574cfa2f1393ab10ec356150ccbbb42e1243",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/rc-fast-s0-heldout.jsonl",
+   "original": "release-2.0.0-portable/rc-fast-s0-heldout.jsonl",
+   "original_sha256": "344b7fffdba5349f27ded7999e8caea7d4dd86eb4f18222a535103a4839c5aab",
+   "sha256": "d1b0aeb8a0544252c4c5cee0b5235898edb67150980d982f848cff0950a99132",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/rc-fast-s0.jsonl",
+   "original": "release-2.0.0-portable/rc-fast-s0.jsonl",
+   "original_sha256": "90ac2cc3ecb54a8979bbdd21e0b881823f297fed007aa1eaf047b70fd3a3f69b",
+   "sha256": "5748e3f219b25a23080cfcff8e3d3c2b1d727d19340b07a56c0c19de36c3c63f",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/rc-fast-s1-heldout.jsonl",
+   "original": "release-2.0.0-portable/rc-fast-s1-heldout.jsonl",
+   "original_sha256": "136cb2e417b7bc9cd160df8718030e0735bd42e39fe42b36ff5056167ba9e21f",
+   "sha256": "881e0e8d8b6873302b11f1d76b74feb4a29c63776d7630b2f9c8a55ba9510591",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/rc-fast-s1.jsonl",
+   "original": "release-2.0.0-portable/rc-fast-s1.jsonl",
+   "original_sha256": "94979b7c99be5c4f02399c3862d122542ecf9d93911bcdb3e24ea6291207c825",
+   "sha256": "8d2b66f14da6ad843070c57b264211436c7e378003380141e08f55789fb1722d",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/rc-fast-s2-heldout.jsonl",
+   "original": "release-2.0.0-portable/rc-fast-s2-heldout.jsonl",
+   "original_sha256": "3534be554898b88c75b12fc4e45a584a948c2ab2880866fdc13f62698d7225fc",
+   "sha256": "945c16877d6fbe5059d1488cf5d7595bc886a470e75b52a04547270c31b9decf",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/rc-fast-s2.jsonl",
+   "original": "release-2.0.0-portable/rc-fast-s2.jsonl",
+   "original_sha256": "c7c72c296727151571b490943bf23f0ecaade647cd3e06dfebf0dc4d82881a93",
+   "sha256": "92a3e34565bad3841dd9ea9279dd32fc3a4d83059b1dd478032ac59df379f673",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/rc-fast-s3-heldout.jsonl",
+   "original": "release-2.0.0-portable/rc-fast-s3-heldout.jsonl",
+   "original_sha256": "0bad725f86a4afde1f4e373600149aa80a11811dff552ccdf19f5e522266c385",
+   "sha256": "0bb23ac921c65b8b5218ac4c123cbd07aafd24d307e4095a6808b7a6c779f32b",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/rc-fast-s3.jsonl",
+   "original": "release-2.0.0-portable/rc-fast-s3.jsonl",
+   "original_sha256": "ef23318eb5747d8cb493bf17d0a28d4155a7d606b5be31d3aad81684e7067eb4",
+   "sha256": "271ada6781188be1bafbf75906d9182248dac1f1c2dcf44cda6363ce0a1fb909",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/rc-fast-s4-heldout.jsonl",
+   "original": "release-2.0.0-portable/rc-fast-s4-heldout.jsonl",
+   "original_sha256": "2349f90032e4479fb48a558884c98026de3e96afcb2c4cf7e2d31dd62ee831fa",
+   "sha256": "2f379fca7ca4e451aa0ec06eca0c93beb7efcee356f80129005ec37885808ca6",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/rc-fast-s4.jsonl",
+   "original": "release-2.0.0-portable/rc-fast-s4.jsonl",
+   "original_sha256": "809f73bf35147fd79f29482fad6c885bc79d06af1f7efeb8c4ee09c351eb3b10",
+   "sha256": "d0859eea204a147e3608b747d3f90bd5a791da8adf590a4fe9e8773de20f25aa",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/rc-thorough-s0-heldout.jsonl",
+   "original": "release-2.0.0-portable/rc-thorough-s0-heldout.jsonl",
+   "original_sha256": "cdf408d200f6bea77b8cf5f32bff2feaa00a784d08295e60a10d9e3b695d62d9",
+   "sha256": "9bfec61e294c74f50734fdc6754b4f40c09ecd6088daea48b31aeaf89919df57",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/rc-thorough-s0.jsonl",
+   "original": "release-2.0.0-portable/rc-thorough-s0.jsonl",
+   "original_sha256": "2f6d1027202876a9cf7f91e6d703f2fd687ad3d55f59c01c400d901ea9b0a900",
+   "sha256": "aaba643c4596162421159d4d1b18b804965b8fc507ada8d546bafb52ca0041bb",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/rc-thorough-s1-heldout.jsonl",
+   "original": "release-2.0.0-portable/rc-thorough-s1-heldout.jsonl",
+   "original_sha256": "acce10321cb6fdfbd5f6bbfce849e8b674319160cda12b4c121c9f7248d95b8b",
+   "sha256": "0393b405404df9e262f3c9a76ca60d4a550c07ebd74fa1a3daff93dcc41683bc",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/rc-thorough-s1.jsonl",
+   "original": "release-2.0.0-portable/rc-thorough-s1.jsonl",
+   "original_sha256": "78cb9678c8fa6edfb60259cec8648a23fc7066720d5c12ee123a4939164ae047",
+   "sha256": "dee799cb943e3bee9fb5d759bc864ea8e3631b1bd294444994cd02a39dacca9b",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/rc-thorough-s2-heldout.jsonl",
+   "original": "release-2.0.0-portable/rc-thorough-s2-heldout.jsonl",
+   "original_sha256": "ee60040817885733611f1147ca1286415623453575d993bf9dc91e302ee266fa",
+   "sha256": "7e26758d0f5ea2b8cbca97e15cfe8b59187112e8e61201f651eb55d125422ae2",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/rc-thorough-s2.jsonl",
+   "original": "release-2.0.0-portable/rc-thorough-s2.jsonl",
+   "original_sha256": "4495eb15d072e6df2966961963133b3e247e2c55e43229f9c6bbcbd0e6ff2361",
+   "sha256": "a5ee5dc2911cd9bbb9994edb98865683cc634c99c94e4f999ef714c17bf3282f",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/rc-thorough-s3-heldout.jsonl",
+   "original": "release-2.0.0-portable/rc-thorough-s3-heldout.jsonl",
+   "original_sha256": "00e61b34e946e647dcbb07797ad4970252ec3a50ca97e3858c83abe809f5421d",
+   "sha256": "341b9f6e63f69c6bbb2ab0fb7d49e13129c98d04bd3abc53e71c6a8a826ee944",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/rc-thorough-s3.jsonl",
+   "original": "release-2.0.0-portable/rc-thorough-s3.jsonl",
+   "original_sha256": "103851038c2c69ba030dee746b593b6c69efd3921ddcb19d6f9273704cb9cd99",
+   "sha256": "909f6720ab79b6be444c8ed2075fc73c2b11817789c0fe613ae975f78b3b14a1",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/rc-thorough-s4-heldout.jsonl",
+   "original": "release-2.0.0-portable/rc-thorough-s4-heldout.jsonl",
+   "original_sha256": "99fd9813c04bf8ea129779b88288bc1d2cb22b2cced4b8ea7f304a0c54a6a199",
+   "sha256": "b52efe7efd30e3a272d312f764eb81b8a6294037ac29108b97845453bfc5bc8a",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/rc-thorough-s4.jsonl",
+   "original": "release-2.0.0-portable/rc-thorough-s4.jsonl",
+   "original_sha256": "5f6c2cd88b79cf11ee49bc185bbd2ca836cab4b263fb34f965fd5c63e0a4830f",
+   "sha256": "b142ad1f4d26768759f91f1c291f39d7efcf63751532925b863869768d6d194b",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/release-balanced-s0-heldout.jsonl",
+   "original": "release-2.0.0-portable/release-balanced-s0-heldout.jsonl",
+   "original_sha256": "9cd7ec83635f2e0d2d9f5062a76c74055ac0ab2115198e093704c1b0efb2bf1c",
+   "sha256": "ad3ac26ab66c383b9fc02ab29df0f423efb6d518d38b40f455f85a52ae8c4a18",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/release-balanced-s0.jsonl",
+   "original": "release-2.0.0-portable/release-balanced-s0.jsonl",
+   "original_sha256": "1c265f87904aa535a6d7955665c2e44eb2b0d68f56a000552754c2571d9b39f2",
+   "sha256": "0b0b35b69184421a48c31ccefde22dfb0c5708545430f3b543831d125ab7510e",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/release-balanced-s1-heldout.jsonl",
+   "original": "release-2.0.0-portable/release-balanced-s1-heldout.jsonl",
+   "original_sha256": "8503d771e0fce5e96e68c56e6a56777a6520065fc61238d57514a3cb4ea519b9",
+   "sha256": "60675d50f97fd80663d996269adfe0fe590a7c3f9b076e67eec17ff057a6139f",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/release-balanced-s1.jsonl",
+   "original": "release-2.0.0-portable/release-balanced-s1.jsonl",
+   "original_sha256": "b9d134de25f2ed32de44ff031b5fd50ff9ca474d0daf6aee506483a63d6c63a8",
+   "sha256": "ec7daa91b07190f5dcc367f11e2f6469a152700e481ae4d5bfd38ef5f9592765",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/release-balanced-s2-heldout.jsonl",
+   "original": "release-2.0.0-portable/release-balanced-s2-heldout.jsonl",
+   "original_sha256": "6fa7f675c1a8a9c5c648741658b03713f72c78f10b5a0f723c99170606bbc960",
+   "sha256": "96cde46a3aac787534a09b7c3756000ec134ef4e04c51affd2286b0a6382acc7",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/release-balanced-s2.jsonl",
+   "original": "release-2.0.0-portable/release-balanced-s2.jsonl",
+   "original_sha256": "ae0b4d88041fe48e03c19619a66c674a5bc8e66c923163318470a59f61cf0466",
+   "sha256": "37d7e69aafea5b91ae8cd12c6d9abeab922159a4370f10f0d344ffcac7c9ef63",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/release-balanced-s3-heldout.jsonl",
+   "original": "release-2.0.0-portable/release-balanced-s3-heldout.jsonl",
+   "original_sha256": "8563f7de8f0f3ac8a8db73578228fb3af11283ce9f9b813f3682086038e2bfcc",
+   "sha256": "24fe0a1ece036f6d3b84c90905988e625e894ff15c197fcdef065f002855f36c",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/release-balanced-s3.jsonl",
+   "original": "release-2.0.0-portable/release-balanced-s3.jsonl",
+   "original_sha256": "31dfda8ad3d7680a47f28065d049b1993aee94a9f0d79bde1df3148beb251263",
+   "sha256": "f94b254d8aba5c8e61ac1ac6b9af8cc4122a1a033bd84fd5b0092c28eb410afd",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/release-balanced-s4-heldout.jsonl",
+   "original": "release-2.0.0-portable/release-balanced-s4-heldout.jsonl",
+   "original_sha256": "bbe00b236e89d117a30b78a30b7d6de7b79fac74464414c2e697238a578a36da",
+   "sha256": "694b446246b96031a144d13e4e9955210f7ca74e7d8c60a0a905182c7f5c2d87",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/release-balanced-s4.jsonl",
+   "original": "release-2.0.0-portable/release-balanced-s4.jsonl",
+   "original_sha256": "ec09f23279283b76860d360b268d30bfd49f31f50715f9c02bef103a807f0b4b",
+   "sha256": "0ae95e95f950aa944af4a95b8c5daa2e0b892af9e6e129ae1057ac11809dc776",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/release-fast-s0-heldout.jsonl",
+   "original": "release-2.0.0-portable/release-fast-s0-heldout.jsonl",
+   "original_sha256": "a33eeaca43e6ca62c46d350df66ad1b94d21e911fd68c37917f9a736450069cd",
+   "sha256": "67264b7fea49d0a345e1f3bc12708ba2ca278ed88c237db293d95f3593fd238e",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/release-fast-s0.jsonl",
+   "original": "release-2.0.0-portable/release-fast-s0.jsonl",
+   "original_sha256": "f35f4f30c9a12285bc227f30cac4cd16732080877033f19e3e29d51c0389ba18",
+   "sha256": "79d7db49b44811e666e56ec153cc455618176598c0471ef69e0b618ee744ec8f",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/release-fast-s1-heldout.jsonl",
+   "original": "release-2.0.0-portable/release-fast-s1-heldout.jsonl",
+   "original_sha256": "25f4c71e5f57d322a14efb8e28d75fa1ade1569c8c94cd16d254d5e2913af055",
+   "sha256": "df72bd374255e8489eae1e503f5d7d2f4f19f547c1d4c26fa7f2d4045a8870f5",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/release-fast-s1.jsonl",
+   "original": "release-2.0.0-portable/release-fast-s1.jsonl",
+   "original_sha256": "dfaacd78b602961aa107d4aa9264f667b69c41ae2179016befd4905e63cff11e",
+   "sha256": "b26fa810fda96d7c96d197d7d3365f51473379b772c4362891c7811f95ddad86",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/release-fast-s2-heldout.jsonl",
+   "original": "release-2.0.0-portable/release-fast-s2-heldout.jsonl",
+   "original_sha256": "94ad40af3f62205d4817db05a80e652ca31b03d681616afba0e73625f33f2354",
+   "sha256": "b53bf13e908a11e2f4db23bf0e82f94af2b3aa74d3f500b3f25a7fc00798d024",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/release-fast-s2.jsonl",
+   "original": "release-2.0.0-portable/release-fast-s2.jsonl",
+   "original_sha256": "4852cea504fb3004d4c581a21fd94510b3176df94a548b58cfe9d325df2a0ecf",
+   "sha256": "8aef2d0d6cc3b1c3f27fab6710094bc977a339e88b418d6c3116abab171d06a1",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/release-fast-s3-heldout.jsonl",
+   "original": "release-2.0.0-portable/release-fast-s3-heldout.jsonl",
+   "original_sha256": "4604467775603f16e01871c96842147e5fd26f27ba3726f8aa519bd2853dde8e",
+   "sha256": "e47d7013a35354b232538daf03bf6ff02dcf111611d3c1ae0a5245828c9ee8db",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/release-fast-s3.jsonl",
+   "original": "release-2.0.0-portable/release-fast-s3.jsonl",
+   "original_sha256": "ef9cbffb81969a670df83d8580e5d5850bd0ff5c095c90ee9fbb8c22d4787503",
+   "sha256": "1583b39cf599e101a207f43a0e6b2f70b7fc296a7d99275a359acfaaeaa978b1",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/release-fast-s4-heldout.jsonl",
+   "original": "release-2.0.0-portable/release-fast-s4-heldout.jsonl",
+   "original_sha256": "922c9953181960a4b6cb4544e11ecc22aacbb3088f5201ff015187ff17948b66",
+   "sha256": "d1823973a07ad6e2f6c2387de0bf090e47ed3e9a437d1f13d5ecbc07bb686b97",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/release-fast-s4.jsonl",
+   "original": "release-2.0.0-portable/release-fast-s4.jsonl",
+   "original_sha256": "a35b21b2b4073b4aa980bd85e6b05037cf864063df3cfa1809aa8895470a6d96",
+   "sha256": "62a64054876ef1124c24fa1d3d37c5eb5a7daaaa68ec7a0877f0e4754e8b7cab",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/release-thorough-s0-heldout.jsonl",
+   "original": "release-2.0.0-portable/release-thorough-s0-heldout.jsonl",
+   "original_sha256": "e33287c41cc66c6249790c1c9873a577a563a8ac42c48499cb2056086c9fcd51",
+   "sha256": "745bc3676ba1366413c00834e47270b89de50d7f88ca50a421d2d8aa13c821fb",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/release-thorough-s0.jsonl",
+   "original": "release-2.0.0-portable/release-thorough-s0.jsonl",
+   "original_sha256": "bb4b3babf4e193b32a97babf4970f88b1f2eb68309cdd417c4cdbee081198f04",
+   "sha256": "2b44f0c59a1c316fa6e18ee51eb7194efa0d7c95d7751970694110709e4bcec2",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/release-thorough-s1-heldout.jsonl",
+   "original": "release-2.0.0-portable/release-thorough-s1-heldout.jsonl",
+   "original_sha256": "c2236438087f54a399d543ad91e55775fac95d42e1839d672716cfc64f194a8d",
+   "sha256": "60415e55d585e69f146db7e15cb6aee7bab6c04a9c254985f9e19b1c55c59725",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/release-thorough-s1.jsonl",
+   "original": "release-2.0.0-portable/release-thorough-s1.jsonl",
+   "original_sha256": "073f34f8e2c898ac78b871fdf5c5d3ffc1d40d0c4a8175854d83669c95f55676",
+   "sha256": "48ea2bc208b91e7e91e38fcb36faef8fd8ab2b8789f2f8a5d023e08868299956",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/release-thorough-s2-heldout.jsonl",
+   "original": "release-2.0.0-portable/release-thorough-s2-heldout.jsonl",
+   "original_sha256": "df578a9fff4d3a516f83a0e123f6a0134c0ffdfc47004e25e104cd463b71fd34",
+   "sha256": "9a980091e7c22d6eea0d51d31078340af70c7efe5318ab7f8c12f4ebdfa998b6",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/release-thorough-s2.jsonl",
+   "original": "release-2.0.0-portable/release-thorough-s2.jsonl",
+   "original_sha256": "7357e1308a5b7248e2c186ba0acc4b44e7f550764ced218616411b7f97dff918",
+   "sha256": "0baa5eeed733dfdc3091adb8ed95ab8024d40b5030eedcc4bfdd12a51f07c3c6",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/release-thorough-s3-heldout.jsonl",
+   "original": "release-2.0.0-portable/release-thorough-s3-heldout.jsonl",
+   "original_sha256": "e67416b7da95b0609a39010f51743c71749893872afe28f605c0e36a5fc575d3",
+   "sha256": "26e6dd419c7258df006212dcbcad65d23c50a1d1d63dbf81e0aa5aaeab4ea832",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/release-thorough-s3.jsonl",
+   "original": "release-2.0.0-portable/release-thorough-s3.jsonl",
+   "original_sha256": "96b025dcb57b018c2f2cb086a4334c45e519a03a8518d29fe23ecbd2e43798ef",
+   "sha256": "e9dba9c39fd7025d82b820b9f0e0151ae01428f91c100b886b03083cd37b86db",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/release-thorough-s4-heldout.jsonl",
+   "original": "release-2.0.0-portable/release-thorough-s4-heldout.jsonl",
+   "original_sha256": "fea338b39887b075164d35b820196618806381800d6bf8bceb4dcf30b13ad4f3",
+   "sha256": "99c062f356c99da0c759a6df5417ef985d3f07319e22aad5a0721673f2a9aff4",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rows/release-thorough-s4.jsonl",
+   "original": "release-2.0.0-portable/release-thorough-s4.jsonl",
+   "original_sha256": "80e4b451fddad8bc3925160d628abacdc236575204a79363af65395ede729317",
+   "sha256": "838ecc9c372ae0ef417fca1b9d8a3f82a1548d4fff81f054e811bc0f091411cf",
+   "transformation": "Each line is read as JSON and written again with json.dumps(row) + newline, which gives the original line for an unchanged row (checked on every line). Three fields change, nothing else: tool (the internal harness's one name for the engine) becomes \"dunnock\"; source becomes \"engine source_sha256 <digest> (<compiler>)\" for the shipped build and \"engine source_sha256 <digest>, version 2.0.0\" for rc (dropped: the name of the internal source folder, the commit, and a local file path); machine, the cloud provider's task id, becomes container-NNN, numbered from 001 in order of first appearance over the rc and release files sorted by name, so the two rows of a pair keep one id."
+  },
+  {
+   "file": "rivals/public.jsonl",
+   "original": "public.jsonl",
+   "original_sha256": "3412f1168eea5253909deb862558e29dc3f3ee295a59f1b3453b03e00910b828",
+   "sha256": "ad70357f557ec6a7694406017e6514108fb7547a95fcf47ec821a7db10d41f28",
+   "transformation": "The lines whose tool is the internal harness's name for the engine (rows of earlier, unreleased builds of the engine, which the scorer skips) are left out; every other line is kept byte for byte, in order."
+  },
+  {
+   "file": "rivals/more.jsonl",
+   "original": "more.jsonl",
+   "original_sha256": "195f60ddf2c555eb1a654abd7e61e815d2613306251d3fe9317a117dcac86f8b",
+   "sha256": "195f60ddf2c555eb1a654abd7e61e815d2613306251d3fe9317a117dcac86f8b",
+   "transformation": "The lines whose tool is the internal harness's name for the engine (rows of earlier, unreleased builds of the engine, which the scorer skips) are left out; every other line is kept byte for byte, in order."
+  },
+  {
+   "file": "rivals/heldout.jsonl",
+   "original": "heldout.jsonl",
+   "original_sha256": "2770c2f68011f9926b9a890dd19cb77b6e67c42bff9d513c798baf8182645f35",
+   "sha256": "7786bd26fb17e86bdb0aeefed6ff62fad54635caf0c3bf2f3492a5b5c3f79b06",
+   "transformation": "The lines whose tool is the internal harness's name for the engine (rows of earlier, unreleased builds of the engine, which the scorer skips) are left out; every other line is kept byte for byte, in order."
+  },
+  {
+   "file": "rivals/more-heldout.jsonl",
+   "original": "more-heldout.jsonl",
+   "original_sha256": "ba029c7da9d5b51e5b8c129639bd2a89a5ebd045f0e39063f3ae17cc14487a69",
+   "sha256": "ba029c7da9d5b51e5b8c129639bd2a89a5ebd045f0e39063f3ae17cc14487a69",
+   "transformation": "The lines whose tool is the internal harness's name for the engine (rows of earlier, unreleased builds of the engine, which the scorer skips) are left out; every other line is kept byte for byte, in order."
+  },
+  {
+   "file": "rivals/heldout-600.jsonl",
+   "original": "heldout-600.jsonl",
+   "original_sha256": "257fb3c72ff77cacc0c254942ad6565a0cc6e7d847a0bc8f64d19d837219b48c",
+   "sha256": "fd8294d8a4bb9556022ca0e365b7ac88684fc048162432462b5f7a75200a08c1",
+   "transformation": "The lines whose tool is the internal harness's name for the engine (rows of earlier, unreleased builds of the engine, which the scorer skips) are left out; every other line is kept byte for byte, in order."
+  },
+  {
+   "file": "equivalence.json",
+   "original": "release-2.0.0-portable/equivalence.json",
+   "original_sha256": "c04db5cccfc4a3b5fe957d6c64d32110509231cd583cf9c44c3cc217826f4d61",
+   "sha256": "7aa82f43316c11232f55e0bdb8bacf33c6f61d2f79ea410feaad41c2854e91a1",
+   "transformation": "Read as JSON and written again with json.dumps(doc, indent=1) + newline (checked to give the original bytes). Dropped: folder (a local path). Nothing else changed."
+  },
+  {
+   "file": "run.json",
+   "original": "release-2.0.0-portable/run.json",
+   "original_sha256": "f82021230ea41143f7cffad63bbdd4775205c62feae804a41f0f0aaf7dde150a",
+   "sha256": "fecddefa4d4175413d7ecdf596d4dcb8dc0b184ef597ea42c2b43de1d7dcffab",
+   "transformation": "Read as JSON and written again with json.dumps(doc, indent=1) + newline (checked to give the original bytes). Dropped: app, calls, app_id, pair_function_id, orchestrate_function_id and volume (the cloud provider's names and ids), raw_rows (a local path) and source (the commit of the harness code). In reference_release_library and release_library, source is rewritten as in the rows and build_log (a local path) is dropped. Nothing else changed."
+  },
+  {
+   "file": "libraries.json",
+   "original": "release-2.0.0-portable/libraries.json",
+   "original_sha256": "20767592c02f0e5037259fb621ec5acc059682906098407776330207c6ff8ba0",
+   "sha256": "22ec7b0ae43663ac6a0c4b9afb0a78aa501e24504c7f18ee2d878b241187ad0f",
+   "transformation": "Read as JSON and written again with json.dumps(doc, indent=1) + newline (checked to give the original bytes). In each entry, source is rewritten as in the rows and build_log (a local path) is dropped. Nothing else changed."
+  },
+  {
+   "file": "experiment-builds-equivalence.json",
+   "original": "release-2.0.0/equivalence.json",
+   "original_sha256": "4557a0dec7bad62ca86efdf913ba49ba6e81cc9bf0aa18f8cd10a896f0c40f17",
+   "sha256": "77846178b6b34e92ece5f538991cae636885c6ef5f019c957b18fafcdaeafa80",
+   "transformation": "Read as JSON and written again with json.dumps(doc, indent=1) + newline (checked to give the original bytes). The verdict of the run that compared the release candidate with the 15 experiment builds. Dropped: folder (a local path), history_ref (an internal branch) and history_files (internal run names with their row counts; history_checked keeps the total). Nothing else changed."
+  },
+  {
+   "file": "score.md",
+   "original": "release-2.0.0-portable/score.md",
+   "original_sha256": "3b0fa5fc8e8e670f0c7157a050e945380597540be27f1e2119d9aac52a45628a",
+   "sha256": "af6bcc7ef4b5054158d9bc3eb816a92e22eb107ec954e93af8dabaf54a7fb887",
+   "transformation": "Not copied: benchmarks/score.py writes it from the files above. It differs from the original only in the title, the script's path and the inputs' sha256."
+  },
+  {
+   "file": "score.json",
+   "original": "release-2.0.0-portable/score.json",
+   "original_sha256": "654a5eadba9ea8b2eec376e2d8ec9437bbd2d2f4bb30fd35e9f00e013c60144d",
+   "sha256": "d37875d1c0afcce9339d17b70cb14509b53fa23b34342d6a423af4a00a63dad3",
+   "transformation": "Not copied: benchmarks/score.py writes it from the files above. It differs from the original only in the inputs' sha256 and their order (sorted by name); its results are equal."
+  },
+  {
+   "file": "compare_rc.md",
+   "original": "release-2.0.0-portable/compare_rc.md",
+   "original_sha256": "c7d2950dab833883503e85509c736cb80e8b0eb90c519c5e3da1d4f086e8d99e",
+   "sha256": "9f3ed2708ea7778cc928dbbee07d7c0693972b9e30a67c92eea785daffde9d57",
+   "transformation": "Not copied: benchmarks/score.py writes it from the files above. It differs from the original only in the title and the script's path."
+  }
+ ]
+}

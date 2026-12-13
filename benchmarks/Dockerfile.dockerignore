@@ -1,0 +1,19 @@
+# The build context is the repository root; the image needs only these files.
+*
+!CMakeLists.txt
+!pyproject.toml
+!README.md
+!LICENSE
+!NOTICE
+!cmake
+!include
+!src
+!python
+!third_party
+!bench/nest_bench.py
+!benchmarks/harness.py
+!benchmarks/score.py
+!benchmarks/esicup.py
+!benchmarks/instances.sha256
+!benchmarks/drivers
+**/__pycache__
