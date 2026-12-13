@@ -1,0 +1,126 @@
+# Builds and tests the wheels on every platform, the sdist, and the library through its CMake package.
+# The release workflow calls this one and publishes what it builds.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  source:
+    name: Source tree and CMake package
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install the package
+        run: python -m pip install -v . "pytest>=8" "pytest-xdist>=3" manifold3d==3.4.1
+      - name: Tests, with the checks of the source tree
+        run: python -m pytest -n auto -p no:cacheprovider tests
+      - name: Install the library with CMake and build a C program against it
+        run: |
+          cmake -S . -B "$RUNNER_TEMP/build"
+          cmake --build "$RUNNER_TEMP/build"
+          cmake --install "$RUNNER_TEMP/build" --prefix "$RUNNER_TEMP/prefix"
+          cmake -S tests/consumer -B "$RUNNER_TEMP/consumer" -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/prefix"
+          cmake --build "$RUNNER_TEMP/consumer"
+          LD_LIBRARY_PATH="$RUNNER_TEMP/prefix/lib" "$RUNNER_TEMP/consumer/consumer"
+
+  wheels:
+    name: Wheels on ${{ matrix.runner }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # ubuntu-24.04: manylinux_2_28 and musllinux_1_2 x86_64. ubuntu-24.04-arm: manylinux_2_28 aarch64.
+        # macos-15: arm64. macos-15-intel: x86_64. Windows has its own jobs below.
+        runner: [ubuntu-24.04, ubuntu-24.04-arm, macos-15, macos-15-intel]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      # The tests run on each wheel, the golden test among them: a platform whose output bytes differ from
+      # tests/golden.json fails here, and the failure names the platform, compiler and digest.
+      - uses: pypa/cibuildwheel@c00fd09edf27d24e38c7ca523f71e198115bee93  # v4.4.0
+        with:
+          output-dir: wheelhouse
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: dist-wheels-${{ matrix.runner }}
+          path: wheelhouse/*.whl
+          if-no-files-found: error
+
+  windows-dll:
+    name: Windows DLL (MinGW-w64, cross-built in Debian)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Cross-build dunnock.dll
+        run: |
+          mkdir -p "$RUNNER_TEMP/dll"
+          docker run --rm -v "$PWD:/src:ro" -v "$RUNNER_TEMP/dll:/out"             debian:trixie@sha256:9c6e381421d0f48d1b8133e573f33c185ee16cbf505eda9c4a8a4791b25ea8a6             sh /src/tools/build-windows-dll.sh /src /out
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: windows-dll
+          path: ${{ runner.temp }}/dll/dunnock.dll
+          if-no-files-found: error
+
+  windows-wheel:
+    name: Wheel on windows-2022
+    needs: windows-dll
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      # The wheel packs the DLL of the job before (pyproject.toml, [tool.cibuildwheel.windows]); the tests then
+      # run natively on Windows against it, the golden test among them.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          name: windows-dll
+          path: prebuilt
+      - uses: pypa/cibuildwheel@c00fd09edf27d24e38c7ca523f71e198115bee93  # v4.4.0
+        with:
+          output-dir: wheelhouse
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: dist-wheels-windows-2022
+          path: wheelhouse/*.whl
+          if-no-files-found: error
+
+  sdist:
+    name: Source distribution
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Build the sdist, then a wheel from it
+        run: |
+          python -m pip install build twine
+          python -m build --sdist --outdir dist
+          python -m twine check --strict dist/*
+          python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/from-sdist" dist/*.tar.gz
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: dist-sdist
+          path: dist/*.tar.gz
+          if-no-files-found: error

@@ -1,0 +1,4 @@
+{
+  global: dunnock_*;
+  local: *;
+};

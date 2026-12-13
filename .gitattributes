@@ -1,0 +1,5 @@
+# The source digest in the library's build information is taken over the bytes of include/, src/ and
+# third_party/, so every checkout must have the same bytes: LF everywhere, and the vendored files exactly as
+# upstream has them.
+* text=auto eol=lf
+third_party/** -text
