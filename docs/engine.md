@@ -15,7 +15,7 @@ ends. A part that fits on no format is reported as not fitted.
 The strategies:
 
 - `highest_utilisation`: the parts in order of area, largest first.
-- `run_plan_order`: the parts in order of their planned start (earliest first, parts without a date last), so the
+- `planned_start_order`: the parts in order of their planned start (earliest first, parts without a date last), so the
   earliest parts are on the first sheets.
 - `stock`: computed only when `highest_utilisation` needs more sheets of some format than it has in stock and
   some format has stock (a format without a stock count counts as 0 in stock). It takes the best single format
@@ -37,13 +37,13 @@ The engine runs on the calling thread and keeps no thread-local data. No C++ exc
 
 ## Output
 
-The result is UTF-8 JSON text: an array of plan objects, `highest_utilisation` first, then `run_plan_order`, then
+The result is UTF-8 JSON text: an array of plan objects, `highest_utilisation` first, then `planned_start_order`, then
 `stock` when it runs. Every double is written with `%.17g`, with `.0` added to a whole number so that it reads back
 as a float. Ids are written as given.
 
 | Key | Holds |
 | --- | --- |
-| `strategy` | `highest_utilisation`, `run_plan_order` or `stock` |
+| `strategy` | `highest_utilisation`, `planned_start_order` or `stock` |
 | `sheets` | The sheets in order: `format_id` (the format's id from the input), `length_mm`, `width_mm`, `placements` and `utilisation` (placed part area over sheet area) |
 | `utilisation` | Part area over the area of the sheets used, less the remnant |
 | `sheet_kg`, `waste_kg` | The weight of the sheets used and of what is not parts or remnant; `null` without a density |
@@ -164,7 +164,7 @@ preset and seed do not change their output.
 
 - **Counted work.** Collision tests, no-fit sums, free-cell maps, overlap measures and state copies add fixed
   amounts to a counter; the search runs while it is below the preset's work limit. So the result does not depend
-  on the machine's speed. `highest_utilisation` takes 65 % of the work left, `run_plan_order` the rest, the stock
+  on the machine's speed. `highest_utilisation` takes 65 % of the work left, `planned_start_order` the rest, the stock
   strategy what remains; two strategies with the same part order (no planned dates) share one search.
 - **Beam fill.** The plan is packed again with one more fill per sheet: a beam search over partial sheets (after
   PackingSolver's tree search; own code). A node is a partial sheet; its children place a part of one of the

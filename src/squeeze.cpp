@@ -4,7 +4,7 @@
 // IEEE operations only, a fixed-seed generator, counted work, and the engine's exact test as the only judge.
 //
 // - What moves: the parts of the last sheet and of as many sheets before it as stay inside SQUEEZE_MAX_ITEMS and
-//   the preset's SearchConfig::sq_types (only the last sheet under run plan order, where a part's sheet is its place in the plan). A
+//   the preset's SearchConfig::sq_types (only the last sheet under planned-start order, where a part's sheet is its place in the plan). A
 //   part lying in another part's hole moves with that part, which keeps its turn.
 // - One step: the last sheet's used length (the far right end of its parts) is cut by a share of itself; parts
 //   beyond the new end are moved inside it (or, when they cannot fit, to another sheet). Then the separation: every

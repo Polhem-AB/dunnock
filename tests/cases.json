@@ -75,7 +75,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "placements_per_sheet": [
@@ -173,7 +173,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 1,
@@ -233,7 +233,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "placed_total": 1,
@@ -340,7 +340,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "placed_total": 2,
@@ -425,7 +425,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "placed_total": 1,
@@ -499,7 +499,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "placed_total": 1,
@@ -577,7 +577,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "placed_total": 1,
@@ -637,7 +637,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "placed_total": 1,
@@ -695,7 +695,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 0,
@@ -756,7 +756,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 0,
@@ -817,7 +817,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 1,
@@ -881,7 +881,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 2
@@ -993,7 +993,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order",
+     "planned_start_order",
      "stock"
     ],
     "highest_utilisation": {
@@ -1001,7 +1001,7 @@
      "unplaced": {},
      "shape_spacing": true
     },
-    "run_plan_order": {
+    "planned_start_order": {
      "placed_total": 27,
      "unplaced": {},
      "shape_spacing": true
@@ -1061,14 +1061,14 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 450,
      "unplaced": {},
      "stock_status": "must_order"
     },
-    "run_plan_order": {
+    "planned_start_order": {
      "sheet_count": 450,
      "unplaced": {}
     }
@@ -1124,7 +1124,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 1,
@@ -1186,7 +1186,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 1,
@@ -1250,7 +1250,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_kg": null,
@@ -1318,7 +1318,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_ids": [
@@ -1382,7 +1382,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_ids": [
@@ -1448,7 +1448,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order",
+     "planned_start_order",
      "stock"
     ],
     "highest_utilisation": {
@@ -1522,7 +1522,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order",
+     "planned_start_order",
      "stock"
     ],
     "stock": {
@@ -1595,7 +1595,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "stock_status": "stock_suffices"
@@ -1652,7 +1652,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "stock_status": "must_order"
@@ -1716,7 +1716,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "stock_status": "must_order"
@@ -1779,7 +1779,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order",
+     "planned_start_order",
      "stock"
     ],
     "highest_utilisation": {
@@ -1855,7 +1855,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "placed_total": 1,
@@ -1921,7 +1921,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "placed_total": 1,
@@ -2001,7 +2001,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "placed_total": 1,
@@ -2012,8 +2012,8 @@
    }
   },
   {
-   "name": "run_plan_order_places_the_earliest_first_and_unplanned_last",
-   "why": "One part a sheet; run-plan order by planned start (none last), highest utilisation by area",
+   "name": "planned_start_order_places_the_earliest_first_and_unplanned_last",
+   "why": "One part a sheet; planned-start order by planned start (none last), highest utilisation by area",
    "parts": [
     {
      "id": "none",
@@ -2107,7 +2107,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "first_part_per_sheet": [
@@ -2116,7 +2116,7 @@
       "early"
      ]
     },
-    "run_plan_order": {
+    "planned_start_order": {
      "first_part_per_sheet": [
       "early",
       "late",
@@ -2820,7 +2820,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 2,
@@ -2828,7 +2828,7 @@
      "unplaced": {},
      "rectangle_spacing": true
     },
-    "run_plan_order": {
+    "planned_start_order": {
      "sheet_count": 2,
      "placed_total": 73,
      "unplaced": {},
@@ -3192,7 +3192,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "placements_per_sheet": [
@@ -3265,7 +3265,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "placed_total": 1,
@@ -3327,7 +3327,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 0,
@@ -3388,7 +3388,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "placed_total": 1,
@@ -3447,7 +3447,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 0,
@@ -3506,7 +3506,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 0,
@@ -3584,7 +3584,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "rotations_per_sheet": [
@@ -3673,7 +3673,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "rotations_per_sheet": [
@@ -3746,7 +3746,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 1,
@@ -3804,7 +3804,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 1,
@@ -3866,7 +3866,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 1,
@@ -4229,7 +4229,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 1,
@@ -4272,7 +4272,7 @@
       ]
      }
     },
-    "run_plan_order": {
+    "planned_start_order": {
      "sheet_count": 1,
      "placed_in_holes": 9
     }
@@ -4350,7 +4350,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 2,
@@ -4459,7 +4459,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 2,
@@ -4564,7 +4564,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 2,
@@ -4672,7 +4672,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 1,
@@ -4782,7 +4782,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 1,
@@ -4886,7 +4886,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 1,
@@ -5010,7 +5010,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 1,
@@ -5123,7 +5123,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 1,
@@ -5278,7 +5278,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 1,
@@ -5299,8 +5299,8 @@
    }
   },
   {
-   "name": "run_plan_order_may_leave_a_hole_empty",
-   "why": "The small parts are planned first, so they are placed before the ring exists on the sheet: the ring takes a second sheet in run_plan_order, while highest_utilisation places the ring first and fills its hole",
+   "name": "planned_start_order_may_leave_a_hole_empty",
+   "why": "The small parts are planned first, so they are placed before the ring exists on the sheet: the ring takes a second sheet in planned_start_order, while highest_utilisation places the ring first and fills its hole",
    "parts": [
     {
      "id": "ring",
@@ -5392,13 +5392,13 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 1,
      "placed_in_holes": 9
     },
-    "run_plan_order": {
+    "planned_start_order": {
      "sheet_count": 2,
      "placements_per_sheet": [
       9,
@@ -5504,7 +5504,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 1,
@@ -5855,7 +5855,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 2,
@@ -6199,7 +6199,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "placements_per_sheet": [
@@ -6357,7 +6357,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 2,
@@ -6463,7 +6463,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 2,
@@ -6525,7 +6525,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 1,
@@ -6535,7 +6535,7 @@
      "unplaced": {},
      "shape_spacing": true
     },
-    "run_plan_order": {
+    "planned_start_order": {
      "sheet_count": 1,
      "shape_spacing": true
     }
@@ -6599,7 +6599,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 1,
@@ -6615,7 +6615,7 @@
       ]
      ]
     },
-    "run_plan_order": {
+    "planned_start_order": {
      "sheet_count": 1,
      "shape_spacing": true
     }
@@ -6687,7 +6687,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 1,
@@ -6703,7 +6703,7 @@
       ]
      ]
     },
-    "run_plan_order": {
+    "planned_start_order": {
      "sheet_count": 1,
      "shape_spacing": true
     }
@@ -6759,7 +6759,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 1,
@@ -6897,7 +6897,7 @@
       ]
      ]
     },
-    "run_plan_order": {
+    "planned_start_order": {
      "sheet_count": 1,
      "shape_spacing": true
     }
@@ -9517,7 +9517,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 1,
@@ -9528,7 +9528,7 @@
      "shape_spacing": true,
      "placed_in_holes": 2
     },
-    "run_plan_order": {
+    "planned_start_order": {
      "sheet_count": 1,
      "shape_spacing": true
     }
@@ -9824,7 +9824,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 1,
@@ -11181,7 +11181,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "sheet_count": 2,
@@ -11193,7 +11193,7 @@
      "placed_in_holes": 32,
      "shape_spacing": true
     },
-    "run_plan_order": {
+    "planned_start_order": {
      "sheet_count": 2,
      "placed_in_holes": 32
     }
@@ -11249,7 +11249,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "placements_per_sheet": [
@@ -11312,7 +11312,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "placements_per_sheet": [
@@ -11374,7 +11374,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "placements_per_sheet": [
@@ -11535,7 +11535,7 @@
    "expect": {
     "strategies": [
      "highest_utilisation",
-     "run_plan_order"
+     "planned_start_order"
     ],
     "highest_utilisation": {
      "placements_per_sheet": [

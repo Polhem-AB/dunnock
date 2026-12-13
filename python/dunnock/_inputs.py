@@ -25,7 +25,7 @@ class Part:
     or whose outline is not a simple polygon, is reported as unplaced, not as an error. A hole that is not usable
     is ignored: the part is solid there.
 
-    `planned_start` orders the parts of the `run_plan_order` plan: earliest first, parts without a date last.
+    `planned_start` orders the parts of the `planned_start_order` plan: earliest first, parts without a date last.
     """
 
     id: str

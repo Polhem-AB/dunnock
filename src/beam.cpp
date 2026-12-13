@@ -4,7 +4,7 @@
 //
 // A node is a partial sheet (a SheetState, copied from its parent and extended by one part: nothing is replayed).
 // Its children place one more part: an instance of any of the first BEAM_TYPES part types in the remaining order
-// that still have instances and a free spot on this node (one type under run plan order), at every free spot of
+// that still have instances and a free spot on this node (one type under planned-start order), at every free spot of
 // every allowed turn (free_spots; a part that fits a free hole goes into it, as in the other fills). Each spot is
 // accepted by free_at, so every node is a valid sheet. The nodes of one level hold the same number of parts; the
 // best `width` children of a level are kept, ranked by

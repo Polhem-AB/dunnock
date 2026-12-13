@@ -52,7 +52,7 @@ Then a `u32` part count, and that many times:
 | text | id | The part's id, returned in the output |
 | u32 | count | How many to place |
 | u8 | has_planned | 1 when `planned_day` holds a date |
-| i32 | planned_day | The planned start, in days since 1970-01-01; orders the `run_plan_order` strategy |
+| i32 | planned_day | The planned start, in days since 1970-01-01; orders the `planned_start_order` strategy |
 | u32 | point_count | The number of points of the outline |
 | f64 pairs | points | `point_count` times (x_mm, y_mm) |
 | u32 | hole_count | The number of holes |

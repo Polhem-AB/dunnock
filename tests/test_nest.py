@@ -123,14 +123,14 @@ def test_the_stock_plan_comes_when_stock_runs_short():
     assert enough.stock is None and enough.highest_utilisation.stock_status == "stock_suffices"
 
 
-def test_run_plan_order_puts_the_earliest_part_first():
+def test_planned_start_order_puts_the_earliest_part_first():
     late = Part("late", [(0, 0), (950, 0), (950, 450), (0, 450)], planned_start=date(2027, 3, 1))
     early = Part("early", [(0, 0), (900, 0), (900, 400), (0, 400)], planned_start=date(2027, 1, 1))
 
     result = dunnock.nest([late, early], SHEET, spacing_mm=5, search=False)
 
     assert result.highest_utilisation.sheets[0].placements[0].part_id == "late"
-    assert result.run_plan_order.sheets[0].placements[0].part_id == "early"
+    assert result.planned_start_order.sheets[0].placements[0].part_id == "early"
 
 
 @pytest.mark.parametrize("make", [

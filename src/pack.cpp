@@ -175,7 +175,7 @@ void Engine::pack(std::vector<int> remaining, const std::vector<size_t>& allowed
 void Engine::instances(Strategy strategy, std::vector<int>& fits, std::vector<int>& oversized) const {
   std::vector<int> parts(in_.parts.size());
   for (size_t p = 0; p < parts.size(); ++p) parts[p] = static_cast<int>(p);
-  if (strategy == RUN_PLAN_ORDER) {
+  if (strategy == PLANNED_START_ORDER) {
     // Earliest planned start first, unplanned last, then largest envelope first; stable on input order.
     std::stable_sort(parts.begin(), parts.end(), [this](int a, int b) {
       const Part &pa = in_.parts[a], &pb = in_.parts[b];
@@ -395,7 +395,7 @@ void Engine::improve(Strategy strategy, uint64_t work_limit) {
   const bool several = config_.starts > 0 && in_.parts.size() <= PNC_STARTS_TYPES;
   // Packing again repeats the plain fills: only when they are a small part of the share.
   if (!cache_.spent() && plain_work_[strategy] * 4 <= share) {
-    beam_ = strategy == RUN_PLAN_ORDER ? BEAM_ORDERED : BEAM;
+    beam_ = strategy == PLANNED_START_ORDER ? BEAM_ORDERED : BEAM;
     beam_stop_ = work() + share;
     beam_budget_ = std::max<uint64_t>(share / (current.sheets.size() * in_.formats.size()), 1);
     Plan trial;
@@ -416,7 +416,7 @@ void Engine::improve(Strategy strategy, uint64_t work_limit) {
   if (!cache_.spent() && nfp_ && plain_work_[strategy] * 4 <= share && work() < work_limit) {
     memo_.clear();
     drawn_order_ = true;
-    beam_ = strategy == RUN_PLAN_ORDER ? BEAM_ORDERED : BEAM;
+    beam_ = strategy == PLANNED_START_ORDER ? BEAM_ORDERED : BEAM;
     beam_stop_ = work() + share / 2;
     beam_budget_ = std::max<uint64_t>(share / 2 / (current.sheets.size() * in_.formats.size()), 1);
     Plan trial;
@@ -437,7 +437,7 @@ void Engine::improve(Strategy strategy, uint64_t work_limit) {
     instances(strategy, fits, oversized);
     const uint64_t beam = share / 100 * PNC_CONSTRUCT_BEAM;
     if (beam > 0) {
-      beam_ = strategy == RUN_PLAN_ORDER ? BEAM_ORDERED : BEAM;
+      beam_ = strategy == PLANNED_START_ORDER ? BEAM_ORDERED : BEAM;
       beam_stop_ = work() + beam;
       beam_budget_ = std::max<uint64_t>(beam / (current.sheets.size() * in_.formats.size()), 1);
     }
@@ -458,7 +458,7 @@ void Engine::improve(Strategy strategy, uint64_t work_limit) {
     // Several starts (docs/experiments.md): the plan that stands, the trial plans it was preferred to and
     // two plain plans in other orders are each squeezed with SearchConfig::starts percent of the work left; the best is
     // squeezed on below.
-    if (!cache_.spent() && nfp_ && plain_work_[strategy] * 4 <= share && strategy != RUN_PLAN_ORDER) {
+    if (!cache_.spent() && nfp_ && plain_work_[strategy] * 4 <= share && strategy != PLANNED_START_ORDER) {
       for (int order = 1; order <= 2 && work() < work_limit; ++order) {
         memo_.clear();
         order_ = order;
@@ -473,13 +473,13 @@ void Engine::improve(Strategy strategy, uint64_t work_limit) {
     }
     const uint64_t each = work() < work_limit ? (work_limit - work()) / 100 * config_.starts : 0;
     const size_t rest = current.rest.size(), sheets = current.sheets.size();
-    squeeze(current, strategy == RUN_PLAN_ORDER, std::min(work_limit, work() + each));
+    squeeze(current, strategy == PLANNED_START_ORDER, std::min(work_limit, work() + each));
     [[maybe_unused]] size_t chosen = 0, tried = 0;
     for (size_t i = 0; i < starts.size(); ++i) {
       Plan& start = starts[i];
       if (start.sheets.empty() || start.rest.size() != rest || start.sheets.size() > sheets) continue;
       ++tried;
-      squeeze(start, strategy == RUN_PLAN_ORDER, std::min(work_limit, work() + each));
+      squeeze(start, strategy == PLANNED_START_ORDER, std::min(work_limit, work() + each));
       if (start.sheets.size() < current.sheets.size() ||
           (start.sheets.size() == current.sheets.size() && used_end(start.sheets.back()) < used_end(current.sheets.back()))) {
         current = std::move(start);
@@ -494,9 +494,9 @@ void Engine::improve(Strategy strategy, uint64_t work_limit) {
   [[maybe_unused]] const bool short_tail =
       config_.load_tail > 0 && !current.sheets.empty() &&
       used_end(current.sheets.back()) * 100 < length_[current.sheets.back().format] * config_.load_tail;
-  [[maybe_unused]] const bool loadable = strategy != RUN_PLAN_ORDER && current.sheets.size() > 1 && !short_tail &&
+  [[maybe_unused]] const bool loadable = strategy != PLANNED_START_ORDER && current.sheets.size() > 1 && !short_tail &&
                                          !one_sheet_job(strategy);
-  if (config_.load > 0 && !cache_.spent() && work() < work_limit && strategy != RUN_PLAN_ORDER && !one_sheet_job(strategy) &&
+  if (config_.load > 0 && !cache_.spent() && work() < work_limit && strategy != PLANNED_START_ORDER && !one_sheet_job(strategy) &&
       !short_tail) {
     Plan before = current;
     loaded_ = load_sheets(strategy, current, work() + (work_limit - work()) / 100 * config_.load);
@@ -528,7 +528,7 @@ void Engine::improve(Strategy strategy, uint64_t work_limit) {
   // The work is kept back only for a first layout that passes the gates (more than one sheet, PNC_LOAD_AREA,
   // SearchConfig::load_tail): every other job gives the squeeze all of it, as without the flag.
   const uint64_t reserve = loadable && work() < work_limit ? (work_limit - work()) / 100 * PNC_RELOAD : 0;
-  squeeze(current, strategy == RUN_PLAN_ORDER || (PNC_TUNE(LOAD_LAST) && loaded_), work_limit - reserve);
+  squeeze(current, strategy == PLANNED_START_ORDER || (PNC_TUNE(LOAD_LAST) && loaded_), work_limit - reserve);
   if (loadable && current.sheets.size() > 1 && !cache_.spent() && work() < work_limit) {
     for (int round = 0; round < PNC_RELOAD_ROUNDS && work() < work_limit; ++round) {
     const uint64_t round_end = work() + (work_limit - work()) / static_cast<uint64_t>(PNC_RELOAD_ROUNDS - round);
@@ -547,7 +547,7 @@ void Engine::improve(Strategy strategy, uint64_t work_limit) {
     }
   }
 #else
-  squeeze(current, strategy == RUN_PLAN_ORDER || (PNC_TUNE(LOAD_LAST) && loaded_), work_limit);
+  squeeze(current, strategy == PLANNED_START_ORDER || (PNC_TUNE(LOAD_LAST) && loaded_), work_limit);
 #endif
   if (PNC_TUNE(COMPACT_PASSES) > 0 && nfp_) compact(current.sheets.back(), work() + PNC_TUNE(COMPACT_WORK));
 #ifdef PNC_PROFILE
@@ -590,17 +590,17 @@ Status compute(const Input& input, std::string& json) {
   std::vector<size_t> used(input.formats.size(), 0);
   // The plain fills of both strategies first; then the search on each, on the counted work that is left.
   engine.plain(HIGHEST_UTILISATION);
-  engine.plain(RUN_PLAN_ORDER);
+  engine.plain(PLANNED_START_ORDER);
   const uint64_t limit = PNC_TUNE_AS(WORK_LIMIT, engine.preset_work_limit());
   if (engine.searches() && engine.work_now() < limit) {
     const uint64_t now = engine.work_now();
     // With no planned dates the two strategies have the same order and the same plain plan: one search serves both.
-    const bool same = engine.same_order(HIGHEST_UTILISATION, RUN_PLAN_ORDER);
+    const bool same = engine.same_order(HIGHEST_UTILISATION, PLANNED_START_ORDER);
     engine.improve(HIGHEST_UTILISATION, same ? limit : now + (limit - now) / 100 * FIRST_SHARE);
-    if (same) engine.share(HIGHEST_UTILISATION, RUN_PLAN_ORDER);
-    else engine.improve(RUN_PLAN_ORDER, limit);
+    if (same) engine.share(HIGHEST_UTILISATION, PLANNED_START_ORDER);
+    else engine.improve(PLANNED_START_ORDER, limit);
   }
-  json = "[" + engine.json(HIGHEST_UTILISATION, used.data()) + "," + engine.json(RUN_PLAN_ORDER);
+  json = "[" + engine.json(HIGHEST_UTILISATION, used.data()) + "," + engine.json(PLANNED_START_ORDER);
   // stock only when highest_utilisation needs more sheets of a format than its stock, and some format has stock
   // to run from (unknown stock is not missing stock).
   bool short_of_stock = false, any_stock = false;

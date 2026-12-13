@@ -17,4 +17,5 @@ The first public version.
   pinned Debian image.
 - The C interface is `include/dunnock.h` (`dunnock_abi_version`, `dunnock_build_info`, `dunnock_compute`,
   `dunnock_free`). The output names a sheet's format `format_id` and a placed part `part_id`, and maps each part
-  to its sheets in `part_sheets`.
+  to its sheets in `part_sheets`. The second strategy, `planned_start_order`, places the parts in the order of
+  their `planned_start`.

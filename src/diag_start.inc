@@ -69,7 +69,7 @@ extern "C" __attribute__((visibility("default"))) int32_t dunnock_compute_from(c
     std::vector<normalise::Turn> turns = normalise::run(turned);
     Engine engine(turned, &parsed, std::move(turns));
     engine.plain(HIGHEST_UTILISATION);
-    engine.plain(RUN_PLAN_ORDER);
+    engine.plain(PLANNED_START_ORDER);
     if (!engine.start_from(HIGHEST_UTILISATION, poses, n)) return 5;
     const uint64_t limit = PNC_TUNE_AS(WORK_LIMIT, engine.preset_work_limit());
     if (engine.searches() && engine.work_now() < limit) engine.improve(HIGHEST_UTILISATION, limit);

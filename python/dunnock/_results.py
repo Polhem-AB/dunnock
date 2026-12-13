@@ -92,25 +92,25 @@ class Plan:
 class Result:
     """The plans for one job.
 
-    `highest_utilisation` uses the least material. `run_plan_order` places the parts in planned-start order, so
+    `highest_utilisation` uses the least material. `planned_start_order` places the parts in planned-start order, so
     the earliest parts are on the first sheets. `stock` is computed only when `highest_utilisation` needs more
     sheets of a format than its stock and some format has stock; it then uses stocked formats first.
     `engine_output` is the engine's JSON text: the same input always gives the same text.
     """
 
     highest_utilisation: Plan
-    run_plan_order: Plan
+    planned_start_order: Plan
     stock: Plan | None
     engine_output: str
 
     @property
     def plans(self) -> tuple[Plan, ...]:
-        return tuple(plan for plan in (self.highest_utilisation, self.run_plan_order, self.stock) if plan)
+        return tuple(plan for plan in (self.highest_utilisation, self.planned_start_order, self.stock) if plan)
 
 
 def parse_result(text: str, parts: dict[str, Part], sheets: dict[str, Sheet]) -> Result:
     plans = {data["strategy"]: _plan(data, parts, sheets) for data in json.loads(text)}
-    return Result(plans["highest_utilisation"], plans["run_plan_order"], plans.get("stock"), text)
+    return Result(plans["highest_utilisation"], plans["planned_start_order"], plans.get("stock"), text)
 
 
 def _plan(data: dict, parts: dict[str, Part], sheets: dict[str, Sheet]) -> Plan:

@@ -44,7 +44,7 @@ DUNNOCK_API int32_t dunnock_abi_version(void);
  * (their names in preset order, comma-separated). Never free it. */
 DUNNOCK_API const char* dunnock_build_info(void);
 
-/* highest_utilisation, run_plan_order, then stock only when highest_utilisation uses more sheets of a format
+/* highest_utilisation, planned_start_order, then stock only when highest_utilisation uses more sheets of a format
  * than its stock (none = 0). DUNNOCK_OK and *result set, or a status and *result NULL. */
 DUNNOCK_API int32_t dunnock_compute(const uint8_t* input, int64_t size, char** result);
 

@@ -76,12 +76,12 @@ constexpr double MAX_SHEET_COST_M2 = 1e3;  // a sheet's handling cost, in m² of
 constexpr double MAX_THICKNESS_MM = 1e3;
 constexpr double MAX_DENSITY_G_CM3 = 100;
 
-enum Strategy { HIGHEST_UTILISATION, RUN_PLAN_ORDER, STOCK };
-const char* const STRATEGY_NAMES[3] = {"highest_utilisation", "run_plan_order", "stock"};
+enum Strategy { HIGHEST_UTILISATION, PLANNED_START_ORDER, STOCK };
+const char* const STRATEGY_NAMES[3] = {"highest_utilisation", "planned_start_order", "stock"};
 // The fills of a sheet: bounding-box candidates only (1.4.0), or true-shape candidates as well, each part at the
 // lowest-left free spot over its turns (SHAPE) or at the turn whose spot grows the used length least (LENGTH).
 // 1.9.0: BEAM, the beam fill of the search (beam.cpp), with a free choice among the next part types; BEAM_ORDERED,
-// the same with the parts in the strategy's order (run plan order).
+// the same with the parts in the strategy's order (planned-start order).
 enum Mode { BOX = 0, SHAPE = 1, LENGTH = 2, BEAM = 3, BEAM_ORDERED = 4 };
 constexpr int MODES = 5;
 
@@ -134,7 +134,7 @@ constexpr uint64_t FIRST_SHARE = 65;  // percent
 #endif
 constexpr uint64_t BEAM_SHARE = PNC_BEAM_SHARE;   // percent
 // The beam fill: widths 1, 2, 4, ... up to BEAM_MAX_WIDTH while the sheet's share of the beam work lasts; the next
-// part is any of the first BEAM_TYPES part types in order that still fit (1 under run plan order).
+// part is any of the first BEAM_TYPES part types in order that still fit (1 under planned-start order).
 // PNC_BEAM_WIDTH, PNC_BEAM_TYPES: the two bounds of the beam fill.
 #ifndef PNC_BEAM_WIDTH
 #define PNC_BEAM_WIDTH 64

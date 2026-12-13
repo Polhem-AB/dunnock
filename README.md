@@ -43,7 +43,7 @@ its drawing, then moves it so that the lower-left corner of its bounding box lie
 A result has up to three plans:
 
 - `highest_utilisation`: the least material.
-- `run_plan_order`: the parts in the order of their `planned_start` dates, so the earliest parts are on the first
+- `planned_start_order`: the parts in the order of their `planned_start` dates, so the earliest parts are on the first
   sheets.
 - `stock`: only when the first plan needs more sheets of a format than are in stock and some format has stock; it
   uses the stocked formats first.

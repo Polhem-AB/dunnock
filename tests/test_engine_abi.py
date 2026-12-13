@@ -81,7 +81,7 @@ def test_a_well_formed_input_is_computed():
     status, text = compute(pack(parts=(("p", 2, None, SQUARE, (HOLE,)),)))
     assert status == 0
     plans = json.loads(text)
-    assert [plan["strategy"] for plan in plans] == ["highest_utilisation", "run_plan_order"]
+    assert [plan["strategy"] for plan in plans] == ["highest_utilisation", "planned_start_order"]
 
 
 @pytest.mark.parametrize("data", [
