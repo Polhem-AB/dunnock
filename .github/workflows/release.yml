@@ -1,8 +1,8 @@
-# Publishes a release: a tag vX.Y.Z (or vX.Y.ZrcN) builds and tests everything (ci.yml), then waits for a
-# maintainer's approval of the `pypi` environment before it publishes to PyPI. A release candidate goes to PyPI as a
-# pre-release, which pip installs only when asked for by version or with --pre: it is the dry run before the
-# release, because PyPI never lets a version number be used twice. Trusted Publishing: no token is stored in the
-# repository.
+# Publishes a release: a tag vX.Y.Z (or vX.Y.ZrcN) builds and tests everything (ci.yml) and, if that passes,
+# publishes to PyPI with no further approval: pushing the tag is the decision to release. The tag must name the
+# package version. A release candidate goes to PyPI as a pre-release, which pip installs only when asked for by
+# version or with --pre: it is the dry run before the release, because PyPI never lets a version number be used
+# twice. Trusted Publishing: no token is stored in the repository.
 name: Release
 
 on:
@@ -33,7 +33,7 @@ jobs:
     name: Publish to PyPI
     needs: build
     runs-on: ubuntu-24.04
-    # The `pypi` environment requires a maintainer's approval (repository settings, Environments).
+    # PyPI's Trusted Publisher for dunnock accepts only this workflow file in the `pypi` environment.
     environment:
       name: pypi
       url: https://pypi.org/p/dunnock
