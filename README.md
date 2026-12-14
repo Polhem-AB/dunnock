@@ -101,10 +101,10 @@ until that test passes for the platforms you use.
 ## Benchmarks
 
 [benchmarks/README.md](benchmarks/README.md) describes how dunnock 2.0.0 was compared with six other
-open-source nesting programs (Sparrow, PackingSolver, ironnest, Deepnest, SVGnest and libnest2d) on 23 public and
-12 held-out instances, with five seeds per preset. A robust win is an instance on which dunnock used less material
-than every other program's best run on at least 3 of the 5 seeds. The gap is dunnock's length of material over
-the best other program's, minus 1 (median over the instances).
+open-source nesting programs (Sparrow, PackingSolver, ironnest, Deepnest, SVGnest and libnest2d) on 23 public
+instances (those of the Sparrow paper) and 12 held-out instances, with five seeds per preset. A robust win is an
+instance on which dunnock used less material than every other program's best run on at least 3 of the 5 seeds.
+The gap is dunnock's length of material over the best other program's, minus 1 (median over the instances).
 
 | Preset | Robust wins, public | Robust wins, held-out | Gap, public | Gap, held-out |
 | --- | --- | --- | --- | --- |
@@ -136,3 +136,8 @@ Apache License 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE). dunnock include
 of their code.
 
 Contributions are welcome under the Developer Certificate of Origin; see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Trademarks
+
+"Polhem" is a trademark of Polhem AB. The Apache License does not grant permission to use it, except to describe
+where dunnock comes from (section 6 of the licence).

@@ -18,12 +18,16 @@ checker measures every layout, so no program is scored on its own report.
 No instance file is kept in this repository. The image downloads them when it is built, from pinned commits, and
 checks every file against `instances.sha256`.
 
-**Public instances (23).** The 13 ESICUP strip-packing instances (albano, blaz1, dagli, fu, jakobs1, jakobs2, mao,
-marques, shapes0, shapes1, shirts, swim, trousers) and the 10 Gardeyn instances of industrial jobs (gardeyn0 to
-gardeyn9), as Sparrow publishes them:
+**Public instances (23).** The 23 instances of the Sparrow paper (Gardeyn, Vanden Berghe and Wauters, "An
+open-source heuristic to reboot 2D nesting research", arXiv:2509.13329): the 13 ESICUP strip-packing instances
+(albano, blaz1, dagli, fu, jakobs1, jakobs2, mao, marques, shapes0, shapes1, shirts, swim, trousers) and the
+paper's 10 new instances of industrial jobs (gardeyn0 to gardeyn9), as Sparrow publishes them:
 
 - Source: https://github.com/JeroenGar/sparrow, tag `v0.3.0`, commit `c5e64b3b7a0e102de851f44c1f8dd2520a30633b`,
   folder `data/input/`.
+- blaz1 is the paper's SHAPES2, the name that Oliveira, Gomes and Ferreira (2000) gave it.
+- The Gardeyn instances are used in their variant with quarter turns. The variant with free rotation (the `_c`
+  files) is not used, because dunnock turns parts only in steps of 90° or 180°.
 
 **Held-out instances (12).** The ESICUP strip-packing instances that are not among the 23: dighe1, dighe2, han,
 poly1a, poly2a, poly2b, poly3a, poly3b, poly4a, poly4b, poly5a and poly5b. No version of dunnock was tuned on them;
