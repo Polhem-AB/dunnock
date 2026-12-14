@@ -1,0 +1,21 @@
+# GitHub shows this file as "Cite this repository". Format: Citation File Format 1.2.0
+# (https://citation-file-format.github.io).
+cff-version: 1.2.0
+message: "If you use dunnock in your work, please cite it as below."
+type: software
+title: dunnock
+abstract: "Deterministic nesting of flat parts on sheets, for laser, plasma and waterjet cutting."
+authors:
+  - given-names: Erik
+    family-names: Fornlund
+    affiliation: Polhem AB
+version: 2.0.0
+license: Apache-2.0
+repository-code: "https://github.com/Polhem-AB/dunnock"
+keywords:
+  - nesting
+  - bin-packing
+  - cutting-stock
+  - sheet-metal
+  - computational-geometry
+  - irregular-packing
