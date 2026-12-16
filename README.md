@@ -7,7 +7,7 @@ polygons, with holes, at any angle; a small part can go inside a hole of a large
 It is a C++17 library with a plain C interface and a Python package on top. The same input, preset and seed give
 the same output bytes on every run of a build: the search counts its work instead of timing it.
 
-dunnock is developed by Polhem AB, which uses it in its own product. Version 2.0.0 is the first public version.
+dunnock is developed by Polhem Labs AB, which uses it in its own product. Version 2.0.0 is the first public version.
 
 ## Install
 
@@ -139,5 +139,5 @@ Contributions are welcome under the Developer Certificate of Origin; see [CONTRI
 
 ## Trademarks
 
-"Polhem" is a trademark of Polhem AB. The Apache License does not grant permission to use it, except to describe
+"Polhem" is a trademark of Polhem Labs AB. The Apache License does not grant permission to use it, except to describe
 where dunnock comes from (section 6 of the licence).

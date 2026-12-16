@@ -8,7 +8,7 @@ abstract: "Deterministic nesting of flat parts on sheets, for laser, plasma and 
 authors:
   - given-names: Erik
     family-names: Fornlund
-    affiliation: Polhem AB
+    affiliation: Polhem Labs AB
 version: 2.0.0
 license: Apache-2.0
 repository-code: "https://github.com/Polhem-AB/dunnock"

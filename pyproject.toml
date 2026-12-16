@@ -9,7 +9,7 @@ description = "Deterministic nesting of flat parts on sheets, for laser, plasma 
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE", "third_party/clipper2/LICENSE"]
-authors = [{ name = "Polhem AB" }]
+authors = [{ name = "Polhem Labs AB" }]
 maintainers = [{ name = "Erik Fornlund" }]
 requires-python = ">=3.10"
 dependencies = []
