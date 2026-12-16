@@ -65,7 +65,7 @@ so that seconds from different machines can be compared (see Times).
 | Sparrow | v0.3.0, built from the tag | MIT | One strip; no holes in parts; one worker thread |
 | PackingSolver | 0.1.1402 (PyPI) | MIT | Sheets, parts in holes; no seed |
 | ironnest | 0.6.2 (PyPI) | MPL-2.0 | Sheets; no holes in parts |
-| Deepnest (deepnest-next) | 1.6.0-beta.1 | GPL-3.0 | Run as the application; curve tolerance 0.05 mm |
+| Deepnest (deepnest-next) | 1.6.0-beta.1 | MIT | Run as the application; curve tolerance 0.05 mm |
 | SVGnest | commit `1248dc2` | MIT | Run in headless Chromium |
 | libnest2d | commit `663daa6` | LGPL-3.0 | No time limit and no seed; convex hulls only |
 
